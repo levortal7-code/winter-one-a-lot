@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>אחד והרבה בחורף</title>
+<meta name="claude:search" content="משחק אחד והרבה בנושא בגדי חורף לתלמידים עם מש״ה, בליווי מבוגר. בוחרים את התמונה עם הכמות הנכונה (אחד, שתיים או הרבה): כובע, כפפה, מטרייה, מעיל, סוודר וצעיף. הקראה בעברית, הגדרות למבוגר, ובסיום ריקוד חמוד של בגדי חורף עם מוזיקה, בדומה למשחק אחד והרבה בחנוכה.">
+<style>
+:root{--bg:#dcebf7;--bg2:#e6f1e2;--top:#fff;--ink:#17365c;--gold:#f2b632;--line:#9bbbd6;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d2d42;--bg2:#243a32;--top:#2c4260;--ink:#e8f0f8;--line:#5d7fa3}}
+:root[data-theme="dark"]{--bg:#1d2d42;--bg2:#243a32;--top:#2c4260;--ink:#e8f0f8;--line:#5d7fa3}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overscroll-behavior:none;touch-action:manipulation;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+.scr{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:4vmin;position:relative}.scr.on{display:flex}
+h1{font-size:clamp(28px,7vmin,64px);margin:0}
+.big{font:inherit;font-size:clamp(22px,5vmin,44px);font-weight:700;color:#fff;background:#3b78b8;border:0;border-radius:24px;padding:2.5vmin 6vmin;min-width:min(70vw,60vmin);cursor:pointer}.big.g{background:#4f9a7a}
+.spk{width:clamp(52px,9vmin,72px);height:clamp(52px,9vmin,72px);border-radius:50%;border:3px solid var(--line);background:#fff;font-size:clamp(24px,4.5vmin,36px);cursor:pointer;padding:0}
+#g{padding:0;gap:0;justify-content:flex-start;overflow:hidden}
+.top{position:relative;height:34%;width:100%;background:var(--top);border-bottom:6px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4vmin;z-index:2}
+.bot{height:66%;width:100%;background:var(--bg2);display:flex;align-items:center;justify-content:center}
+#opts{display:flex;gap:4vmin;justify-content:center;align-items:center;opacity:0;transition:opacity .6s}#opts.on{opacity:1}
+.card{background:#fff;color:#17365c;border:3px solid #c9dcec;border-radius:26px;box-shadow:0 4px 12px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;padding:2vmin;font:inherit}
+.tc{height:28dvh;min-width:min(40vw,27dvh);padding:1vmin 4vmin;gap:.5vmin}.tc .tq{width:20dvh;height:18dvh;flex:none}
+.pw{font-size:clamp(20px,min(6vw,5dvh),48px)}
+.qc{position:relative;width:min(42vw,44dvh);height:min(42vw,44dvh);cursor:pointer;padding:2vmin}
+#opts.q3 .qc{width:min(29vw,40dvh);height:min(29vw,40dvh);padding:1.5vmin}
+.one,.many{width:100%;height:100%}.one svg{width:100%;height:100%}.many{display:grid;gap:4%;align-content:center}.many svg{width:100%;height:auto}
+
+.card.gone{opacity:0;pointer-events:none;transition:opacity 1.5s}.card.win{box-shadow:0 0 30px 10px var(--gold);transition:box-shadow .8s}
+#ban{position:absolute;top:36%;left:0;right:0;font-size:clamp(24px,5vmin,44px);font-weight:700;opacity:0;transition:opacity .6s;z-index:3;pointer-events:none}#ban.on{opacity:1}
+#coins{position:absolute;top:6px;left:0;right:0;display:flex;gap:1.6vmin;justify-content:center;pointer-events:none}#coins i{width:clamp(18px,4.2vmin,34px);height:clamp(18px,4.2vmin,34px);border-radius:50%;border:3px solid #c9a24a;background:#f3ead0;transition:background .6s,transform .6s}#coins i.on{background:var(--gold);transform:scale(1.18)}
+.st{position:fixed;top:-6vmin;font-size:4vmin;color:var(--gold);animation:fl 4.5s linear forwards;pointer-events:none;z-index:5}.fi{position:fixed;top:-12vmin;width:9vmin;animation:fl 6s linear forwards;pointer-events:none;z-index:5}@keyframes fl{to{transform:translateY(118dvh) rotate(60deg)}}
+#gear{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:8px;z-index:20;width:48px;height:48px;border-radius:50%;border:0;background:#ffffffb0;color:#6b88a6;font-size:24px;opacity:.7;cursor:pointer}
+#pn{display:none;position:fixed;z-index:30;top:calc(env(safe-area-inset-top) + 8px);left:8px;width:min(330px,90vw);max-height:90dvh;overflow:auto;background:#fff;color:#17365c;border-radius:16px;box-shadow:0 6px 24px #0004;padding:14px;font-size:17px;text-align:right}#pn.on{display:block}
+#pn .x{position:absolute;top:2px;left:2px;width:48px;height:48px;border:0;background:none;font-size:24px;cursor:pointer;color:#17365c}#pn .r{margin:10px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#pn button.s{font:inherit;color:#17365c;padding:8px 12px;border-radius:10px;border:1px solid #9bbbd6;background:#f2f8fd;cursor:pointer}#pn small{display:block;color:#456;font-size:13px}
+#hold{position:relative;overflow:hidden;width:100%}#hold::after{content:"";position:absolute;bottom:0;right:0;height:5px;width:0;background:#3b78b8}#hold.h::after{width:100%;transition:width 2s linear}
+#em{width:min(88vw,72dvh)}#fw{display:flex;flex-wrap:wrap;justify-content:center;gap:3vmin}
+.dz{width:calc(25% - 3vmin);cursor:pointer;animation:hop 1s ease-in-out infinite;animation-delay:calc(var(--i)*.17s)}.dz svg{width:100%;height:auto;display:block}.dz.up{animation:hop2 .6s ease-out}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-3.5vmin) rotate(7deg)}}
+@keyframes hop2{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-6vmin) scale(1.1)}}
+</style></head><body>
+<button id="gear" aria-label="הגדרות">⚙</button>
+<div id="pn"><button class="x" id="px" aria-label="סגירה">✕</button><b>הגדרות למבוגר</b>
+<div class="r">רמה: <label><input type="radio" name="lv" value="1"> 1 (שתי אפשרויות: אחד / הרבה)</label><label><input type="radio" name="lv" value="2"> 2 (שלוש אפשרויות: אחד / שתיים / הרבה)</label></div>
+<div class="r"><label><input type="checkbox" id="au"> הקראה אוטומטית</label></div>
+<div class="r"><label><input type="checkbox" id="mu"> השתקה</label></div>
+<div class="r">עוצמה: <input type="range" id="vo" min="0.1" max="1" step="0.1"></div>
+<div class="r"><button class="s" id="tv">בדיקת קול</button></div><small id="sv"></small>
+<div class="r"><button class="s" id="hold">מסך פתיחה (לחיצה ארוכה)</button></div></div>
+<div class="scr on" id="s0"><h1>אחד והרבה בחורף</h1><button class="big" data-l="1">רמה 1</button><button class="big g" data-l="2">רמה 2</button></div>
+<div class="scr" id="g"><div class="top"><div id="coins"></div><div class="card tc" id="tc"></div><button class="spk" id="ts" aria-label="השמעה">🔊</button></div><div class="bot" id="bot"></div><div id="ban">בואו ננסה שוב</div></div>
+<div class="scr" id="e"><div id="em"></div><div id="eb" style="display:none;gap:3vmin;flex-direction:column"><button class="big" id="again">שחק שוב</button><button class="big g" id="main">מסך ראשי</button></div></div>
+<script>
+const A='stroke="#5a3d0a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+const S={hat:()=>`<svg viewBox="0 0 100 100"><path d="M20 66 Q20 24 50 24 Q80 24 80 66Z" fill="#d62828" ${A}/><rect x="15" y="62" width="70" height="20" rx="7" fill="#fff" ${A}/><path d="M30 64V80M42 64V80M54 64V80M66 64V80" stroke="#c9dcec" stroke-width="3"/><circle cx="50" cy="18" r="11" fill="#fff" ${A}/></svg>`,
+glove:()=>`<svg viewBox="0 0 100 100"><rect x="28" y="14" width="11" height="40" rx="5.5" fill="#f28a1e" ${A}/><rect x="40" y="8" width="11" height="46" rx="5.5" fill="#f28a1e" ${A}/><rect x="52" y="12" width="11" height="42" rx="5.5" fill="#f28a1e" ${A}/><rect x="64" y="22" width="10" height="34" rx="5" fill="#f28a1e" ${A}/><rect x="14" y="46" width="22" height="12" rx="6" transform="rotate(-28 25 52)" fill="#f28a1e" ${A}/><rect x="28" y="42" width="46" height="40" rx="10" fill="#f28a1e" ${A}/><rect x="29.5" y="44" width="43" height="6" fill="#f28a1e"/><rect x="26" y="80" width="50" height="14" rx="4" fill="#fff" ${A}/></svg>`,
+boots:()=>`<svg viewBox="0 0 100 100"><path d="M30 12H60V52Q60 58 68 61L84 66Q93 69 93 78V86H30Z" fill="#3f9a4a" ${A}/><rect x="28" y="12" width="34" height="13" rx="4" fill="#fff" ${A}/><rect x="28" y="84" width="67" height="9" rx="3" fill="#3b2a1a" ${A}/></svg>`,
+umbrella:()=>`<svg viewBox="0 0 100 100"><path d="M8 52Q8 14 50 14Q92 14 92 52Q81 44 71 52Q60 44 50 52Q40 44 29 52Q19 44 8 52Z" fill="#2f7fd0" ${A}/><path d="M50 14Q34 20 29 52Q40 44 50 52Z" fill="#f2b632" ${A}/><path d="M50 14Q66 20 71 52Q60 44 50 52Z" fill="#f2b632" ${A}/><path d="M50 52V80Q50 90 41 90Q33 90 33 82" fill="none" stroke="#5a3d0a" stroke-width="6" stroke-linecap="round"/><path d="M50 14V7" stroke="#5a3d0a" stroke-width="4" stroke-linecap="round"/></svg>`,
+coat:()=>`<svg viewBox="0 0 100 100"><path d="M36 8H64L90 24V74L78 76L76 94H24L22 76L10 74V24Z" fill="#7b4fb8" ${A}/><path d="M26 28V76M74 28V76" stroke="#4e2d85" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M36 8L50 40L32 32Z" fill="#4e2d85" ${A}/><path d="M64 8L50 40L68 32Z" fill="#4e2d85" ${A}/><path d="M50 40V94" stroke="#4e2d85" stroke-width="3"/><circle cx="42" cy="54" r="3.5" fill="#fff" ${A}/><circle cx="58" cy="54" r="3.5" fill="#fff" ${A}/><circle cx="42" cy="68" r="3.5" fill="#fff" ${A}/><circle cx="58" cy="68" r="3.5" fill="#fff" ${A}/><circle cx="42" cy="82" r="3.5" fill="#fff" ${A}/><circle cx="58" cy="82" r="3.5" fill="#fff" ${A}/></svg>`,
+sweater:()=>`<svg viewBox="0 0 100 100"><path d="M32 14Q50 26 68 14L92 34L84 62L72 56V86H28V56L16 62L8 34Z" fill="#e8b923" ${A}/><path d="M34 12Q50 30 66 12L62 8Q50 22 38 8Z" fill="#b88a12" ${A}/><rect x="28" y="80" width="44" height="10" rx="3" fill="#b88a12" ${A}/><path d="M28 46L36 38L44 46L52 38L60 46L68 38L72 42" fill="none" stroke="#3b78b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M28 62L36 54L44 62L52 54L60 62L68 54L72 58" fill="none" stroke="#3b78b8" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>`,
+scarf:()=>`<svg viewBox="0 0 100 100"><path d="M46 56L66 54L72 90L52 92Z" fill="#e63e78" ${A}/><path d="M49 68L69 66M51 80L71 78" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M55 92V98M61 91V97M67 90V96" stroke="#5a3d0a" stroke-width="3" stroke-linecap="round"/><path d="M14 30Q50 56 86 30L90 46Q50 74 10 46Z" fill="#e63e78" ${A}/><path d="M32 41L33 55M50 44L50 59M68 41L67 55" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`};
+/* מפתח, תצוגה ליחיד וליחיד ברבים, הקראה ליחיד ולרבים */
+const IT=[['hat','כובע אחד','הרבה כובעים','כּוֹבַע אֶחָד','הַרְבֵּה כּוֹבָעִים'],['glove','כפפה אחת','הרבה כפפות','כפפה אחת','הרבה כפפות'],['boots','מגף אחד','הרבה מגפיים','מגף אחד','הרבה מגפיים'],['umbrella','מטרייה אחת','הרבה מטריות','מִטְרִיָּה אַחַת','הַרְבֵּה מִטְרִיּוֹת'],['coat','מעיל אחד','הרבה מעילים','מְעִיל אֶחָד','הַרְבֵּה מְעִילִים'],['sweater','סוודר אחד','הרבה סוודרים','סְוֶדֶר אֶחָד','הַרְבֵּה סְוֶדֶרִים'],['scarf','צעיף אחד','הרבה צעיפים','צָעִיף אֶחָד','הַרְבֵּה צְעִיפִים']];
+const $=i=>document.getElementById(i);let set={lvl:1,auto:true,vol:.6,mute:false};
+try{Object.assign(set,JSON.parse(localStorage.getItem('ow')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ow',JSON.stringify(set))}catch(e){}};
+let done=0,AC,run=0,paused=false,voice=null,vc=0,err='',keep=[],locked=true;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id==id))};
+const wait=ms=>new Promise(r=>{let l=ms;const i=setInterval(()=>{if(!paused&&(l-=100)<=0){clearInterval(i);r()}},100)});
+function note(f,t=0,d=.6,v=.25,ty='sine'){if(!AC||set.mute)return;const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v*set.vol,s+.05);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.1)}
+const P=[523,587,659,784,880,1047,1175,1319,1568];
+function stat(){$('sv').textContent='קולות: '+vc+' | קול עברי: '+(voice?voice.name:'אין')+(err?' | שגיאה: '+err:'')}
+function loadV(n){const v=window.speechSynthesis?speechSynthesis.getVoices():[];vc=v.length;voice=v.find(x=>/^(he|iw)/i.test(x.lang))||null;if(!vc&&(n||0)<10)setTimeout(()=>loadV((n||0)+1),500);stat()}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=()=>loadV();loadV()}
+function say(t,to){return new Promise(res=>{if(set.mute||!window.speechSynthesis)return res();const u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.8;u.volume=1;if(voice)u.voice=voice;keep.push(u);let d=0;const f=()=>{if(!d){d=1;res()}};u.onend=f;u.onerror=e=>{err=e.error||'';stat();f()};setTimeout(f,to||3000);
+if(speechSynthesis.speaking){speechSynthesis.cancel();setTimeout(()=>speechSynthesis.speak(u),150)}else speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()})}
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='he-IL';speechSynthesis.speak(u)}}
+function stars(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='st';s.textContent='★';s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*1.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+function rain(){const d=document.createElement('div');d.className='fi';d.innerHTML=S[IT[Math.floor(Math.random()*IT.length)][0]]();d.style.left=Math.random()*90+'vw';d.style.animationDelay=Math.random()+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),8000)}
+const qty=(k,n)=>n==1?'<div class="one">'+S[k]()+'</div>':'<div class="many" style="grid-template-columns:repeat('+(n==2||n==4?2:3)+',1fr)">'+Array(n).fill(S[k]()).join('')+'</div>';
+function round(it,my,t){return new Promise(async res=>{const o=$('bot');o.innerHTML='';locked=true;$('ban').classList.remove('on');const tc=$('tc');tc.style.transition='none';tc.style.transform='';void tc.offsetWidth;tc.style.transition='';
+const one=t=='one',phrase=one?it[3]:it[4],cnt=5+Math.floor(Math.random()*2),N={one:1,two:2,many:cnt},ask=phrase;
+tc.className='card tc';tc.innerHTML='<div class="tq">'+qty(it[0],one?1:cnt)+'</div><b class="pw">'+(one?it[1]:it[2])+'</b>';
+$('ts').onclick=()=>say(ask);const row=document.createElement('div');row.id='opts';if(set.lvl==2)row.className='q3';
+shuf(set.lvl==2?['one','two','many']:['one','many']).forEach(ty=>{const b=document.createElement('button');b.className='card qc';b.innerHTML=qty(it[0],N[ty]);
+b.onpointerdown=async()=>{if(locked)return;if(ty==t){locked=true;b.classList.add('win');[0,2,4,7].forEach((n,i)=>note(P[n],i*.16,.6));const cc=$('coins').children[done++];cc&&cc.classList.add('on');stars(12);
+
+setTimeout(()=>say(phrase),900);await wait(3200);res()}else{b.classList.add('gone');$('ban').classList.add('on');say('בּוֹאוּ נְנַסֶּה שׁוּב').then(()=>say(ask));setTimeout(()=>$('ban').classList.remove('on'),2200)}};row.appendChild(b)});
+o.appendChild(row);if(set.auto){await say(ask,2500);await wait(300)}else await wait(200);if(run!=my)return;row.classList.add('on');locked=false})}
+async function play(){const my=++run;show('g');done=0;$('coins').innerHTML='<i></i>'.repeat(IT.length);const T=shuf(IT.map((_,i)=>i%2?'one':'many'));let i=0;for(const it of shuf(IT)){if(run!=my)return;await round(it,my,T[i++])}if(run==my)finish(my)}
+/* סיום: ריקוד בגדי חורף עם מנגינה חמודה. נגיעה בבגד גורמת לו לקפוץ ולהשמיע צליל */
+async function finish(my){show('e');$('eb').style.display='none';const K=shuf(IT.map(x=>x[0]));$('em').innerHTML='<div id="fw">'+K.map((k,i)=>'<div class="dz" style="--i:'+i+'">'+S[k]()+'</div>').join('')+'</div>';
+document.querySelectorAll('.dz').forEach(d=>d.onpointerdown=()=>{d.classList.remove('up');void d.offsetWidth;d.classList.add('up');note(P[Math.floor(Math.random()*8)],0,.5,.4,'triangle');setTimeout(()=>d.classList.remove('up'),650)});
+try{AC&&AC.resume()}catch(e){}
+const M=[0,2,4,2,5,4,2,0,2,4,7,4,5,4,2,4,0,2,4,7,5,4,2,0];
+for(let i=0;i<M.length;i++){if(run!=my)return;note(P[M[i]],0,.5,.45,'triangle');if(i%4==0)note(P[0]/2,0,.9,.35);if(i%3==0)rain();await wait(480)}
+say('כֹּל הַכָּבוֹד!');for(let i=0;i<6;i++){rain();await wait(350)}await wait(1000);if(run==my)$('eb').style.display='flex'}
+function home(){run++;paused=false;$('pn').classList.remove('on');window.speechSynthesis&&speechSynthesis.cancel();show('s0')}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{set.lvl=+b.dataset.l;save();unlock();play()});
+$('again').onclick=play;$('main').onclick=home;
+$('gear').onclick=()=>{paused=true;$('pn').classList.add('on');document.querySelector('input[name=lv][value="'+set.lvl+'"]').checked=true;$('au').checked=set.auto;$('mu').checked=set.mute;$('vo').value=set.vol;stat()};
+const cl=()=>{$('pn').classList.remove('on');paused=false};$('px').onclick=cl;
+document.addEventListener('pointerdown',e=>{if($('pn').classList.contains('on')&&!e.target.closest('#pn,#gear'))cl()});document.addEventListener('keydown',e=>{if(e.key=='Escape')cl()});
+document.querySelectorAll('input[name=lv]').forEach(r=>r.onchange=()=>{set.lvl=+r.value;save()});
+$('au').onchange=e=>{set.auto=e.target.checked;save()};$('mu').onchange=e=>{set.mute=e.target.checked;save()};$('vo').oninput=e=>{set.vol=+e.target.value;save()};
+$('tv').onclick=()=>{unlock();err='';say('שָׁלוֹם, זוֹ בְּדִיקַת קוֹל').then(()=>{$('sv').textContent+=' | ההקראה הסתיימה'})};
+let ht;const hb=$('hold');hb.onpointerdown=()=>{hb.classList.add('h');ht=setTimeout(home,2000)};['pointerup','pointerleave','pointercancel'].forEach(v=>hb.addEventListener(v,()=>{clearTimeout(ht);hb.classList.remove('h')}));
+['gesturestart','gesturechange','gestureend'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+</script></body></html>
